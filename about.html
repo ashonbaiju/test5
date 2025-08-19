@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Camcall | Retail Excellence & Technology Innovation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ====== FONT UPDATE ====== */
+        /* Body font changed to Avenir-like (Nunito Sans) */
+        body {
+            font-family: "Nunito Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        
+        /* Reset hero section to Poppins */
+        .hero, .hero * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Section titles use Avenir-like font */
+        .section-title, .vision-title, .solutions-title, .careers-text h2, .content-box h3 {
+            font-family: "Nunito Sans", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            font-weight: 800;
+        }
+        
+        /* ====== COLOR VARIABLES ====== */
+        :root {
+            --primary: #0087e0;
+            --primary-dark: #0066a6;
+            --primary-light: #4da6ff;
+            --secondary: #0087e0;
+            --light: #ffffff;
+            --dark: #0a0a0a;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.16);
+            --bg-color: #ffffff;
+            --text-color: #0a0a0a;
+            --card-bg: #f8f9fa;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --border-color: #e0e0e0;
+            --nav-height: 60px;
+        }
+
+        .dark-theme {
+            --primary: #4da6ff;
+            --primary-dark: #1a75bc;
+            --secondary: #0087e0;
+            --bg-color: #121212;
+            --text-color: #ffffff;
+            --card-bg: #1e1e1e;
+            --nav-bg: rgba(18, 18, 18, 0.95);
+            --border-color: #333333;
+        }
+
+        /* ====== BASE STYLES ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.7;
+            transition: background-color 0.8s ease, color 0.8s ease;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* Animation Styles */
+        .animate-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+            will-change: transform, opacity;
+        }
+
+        .animate-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+
+        /* Navbar with auto-hide behavior - MOBILE IMPROVED */
+        .navbar {
+            width: 100%;
+            padding: 0.5rem 5%; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            transition: transform 0.4s ease, opacity 0.4s ease, background 0.4s ease;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 1px solid var(--border-color);
+            height: var(--nav-height);
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .navbar.hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+
+        .logo-container {
+            height: 45px;
+            display: flex;
+            align-items: center;
+            z-index: 1002;
+        }
+
+        .logo {
+            height: 100%;
+            max-width: 150px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            position: relative;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+        }
+
+        .nav-links a i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 3px;
+            background: var(--secondary);
+            left: 0;
+            bottom: 0;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 40px;
+            height: 40px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1001;
+            position: relative;
+        }
+
+        .hamburger {
+            width: 25px;
+            height: 3px;
+            background: var(--text-color);
+            border-radius: 2px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .hamburger::before, .hamburger::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 3px;
+            background: var(--text-color);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger::before {
+            transform: translateY(-8px);
+        }
+
+        .hamburger::after {
+            transform: translateY(8px);
+        }
+
+        .menu-toggle.active .hamburger {
+            background: transparent;
+        }
+
+        .menu-toggle.active .hamburger::before {
+            transform: rotate(45deg);
+        }
+
+        .menu-toggle.active .hamburger::after {
+            transform: rotate(-45deg);
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+            margin-left: 1rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg) scale(1.2);
+        }
+
+        /* Mobile Menu - IMPROVED FOR MOBILE */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: left 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 1.2rem 0;
+            width: 100%;
+            text-align: center;
+            transition: transform 0.3s ease, color 0.3s ease;
+            display: block;
+            position: relative;
+        }
+
+        .mobile-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--secondary);
+            transform: translateX(10px);
+        }
+
+        .mobile-menu a:hover::after {
+            width: 80px;
+        }
+
+        .mobile-menu .theme-toggle {
+            margin-top: 2rem;
+            font-size: 2rem;
+        }
+
+        /* Hero Section - Static background - MOBILE OPTIMIZED */
+        .hero {
+            position: relative;
+            min-height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            margin-top: 0;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border-radius: 0 0 30px 30px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 1.5rem;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4.5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(45deg, #ffffff, var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.9rem, 2.5vw, 1.5rem);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            font-weight: 400;
+            opacity: 0.9;
+            color: rgba(255, 255, 255, 0.85);
+            padding: 0 0.5rem;
+        }
+
+        /* Section Common Styles - MOBILE IMPROVED */
+        section {
+            padding: 4rem 1.5rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+            margin-bottom: 2.5rem;
+            text-align: center;
+            position: relative;
+            color: var(--primary);
+            letter-spacing: -1px;
+            padding: 0 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 5px;
+            background: var(--secondary);
+            margin: 1.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* About Content Styles */
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-section {
+            margin-bottom: 4rem;
+        }
+
+        .about-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .about-card h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .about-card h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .about-card p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .about-card ul {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        .about-card ul li {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background: var(--secondary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            padding: 1.5rem 2rem;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border-radius: 50%;
+            top: 2rem;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline-year {
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .timeline-text {
+            line-height: 1.6;
+        }
+
+        /* Values Section */
+        .values-section {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            padding: 4rem 1.5rem;
+            border-radius: 30px;
+            margin: 3rem 0;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .value-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .value-description {
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        /* Leadership Team Styles */
+        .team-section {
+            padding: 4rem 1.5rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .team-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .team-name {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .team-role {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Contact Section - Updated - MOBILE OPTIMIZED */
+        .contact-section {
+            background: #000;
+            padding-top: 5rem;
+            padding-bottom: 2rem;
+            color: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .contact-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .contact-left {
+            padding: 0;
+        }
+
+        .contact-center {
+            padding: 0;
+        }
+
+        .contact-right {
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-info-item i {
+            margin-right: 15px;
+            color: var(--secondary);
+            font-size: 1.4rem;
+            min-width: 30px;
+        }
+
+        .contact-info-text {
+            flex: 1;
+        }
+
+        .contact-info-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-info-text p {
+            color: #ddd;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .contact-button {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Updated Social Icons Section */
+        .social-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        .social-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: var(--transition);
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1.1rem;
+            transform: translateZ(0);
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px) rotateY(360deg) scale(1.1);
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* Updated App Downloads Section */
+        .app-downloads {
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+
+        .app-downloads h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .app-download-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .playstore-button {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+            max-width: 280px;
+            width: 100%;
+        }
+
+        .playstore-button:hover {
+            background: #222;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .playstore-button img {
+            width: 36px;
+            height: 36px;
+            margin-right: 12px;
+            object-fit: contain;
+        }
+
+        .playstore-button .app-info {
+            flex: 1;
+        }
+
+        .playstore-button .app-name {
+            font-weight: 600;
+            color: white;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .playstore-button .store-name {
+            color: #aaa;
+            font-size: 0.8rem;
+        }
+
+        .legal-info-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .legal-info-box h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legal-info-box h3 i {
+            font-size: 1.4rem;
+        }
+
+        .legal-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .legal-detail {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .legal-detail .label {
+            font-weight: 600;
+            min-width: 80px;
+            color: #ddd;
+            font-size: 0.95rem;
+        }
+
+        .legal-detail .value {
+            color: #aaa;
+            flex: 1;
+            font-size: 0.95rem;
+        }
+
+        /* Legal Information - MOBILE OPTIMIZED */
+        .legal-info {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            text-align: center;
+            color: #aaa;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 20px;
+        }
+
+        .legal-info div {
+            white-space: nowrap;
+        }
+
+        .copyright {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            color: #aaa;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            gap: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .copyright {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        .copyright-left {
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .copyright-left {
+                text-align: left;
+            }
+        }
+
+        .copyright-right {
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .copyright-right {
+                text-align: right;
+            }
+        }
+
+        /* Back to top button - MOBILE OPTIMIZED */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-size: 1.2rem;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Design - MOBILE FIRST */
+        @media (max-width: 991px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .timeline::before {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+        }
+
+        /* Mobile-specific adjustments */
+        @media (max-width: 767px) {
+            section {
+                padding: 3rem 1.5rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+                letter-spacing: -0.5px;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+            
+            .about-card {
+                padding: 1.5rem;
+            }
+            
+            .about-card h2 {
+                font-size: 1.6rem;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                margin-bottom: 1.5rem;
+                font-size: 1.6rem;
+            }
+            
+            .about-card {
+                padding: 1.5rem 1rem;
+            }
+            
+            .team-card {
+                padding: 1.5rem;
+            }
+            
+            .legal-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                font-size: 0.8rem;
+                padding: 1rem;
+            }
+            
+            .legal-info div {
+                white-space: normal;
+                text-align: center;
+            }
+            
+            .copyright {
+                padding: 1rem;
+                font-size: 0.8rem;
+            }
+            
+            .back-to-top {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar" id="navbar">
+        <a href="index.html" class="logo-container animate-item delay-1">
+            <img src="cam.png" alt="Camcall" class="logo">
+        </a>
+        
+        <nav class="nav-links">
+            <a href="index.html" class="animate-item delay-1"><i class="fas fa-home"></i> Home</a>
+            <a href="#who-we-are" class="animate-item delay-1"><i class="fas fa-users"></i> Who We Are</a>
+            <a href="#vision-mission" class="animate-item delay-1"><i class="fas fa-eye"></i> Vision & Mission</a>
+            <a href="#our-story" class="animate-item delay-1"><i class="fas fa-history"></i> Our Story</a>
+            <a href="#leadership" class="animate-item delay-1"><i class="fas fa-crown"></i> Leadership</a>
+            <a href="#contact" class="animate-item delay-1"><i class="fas fa-envelope"></i> Contact</a>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </nav>
+        
+        <div class="menu-toggle" id="menuToggle">
+            <div class="hamburger"></div>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="#who-we-are"><i class="fas fa-users"></i> Who We Are</a>
+            <a href="#vision-mission"><i class="fas fa-eye"></i> Vision & Mission</a>
+            <a href="#our-story"><i class="fas fa-history"></i> Our Story</a>
+            <a href="#leadership"><i class="fas fa-crown"></i> Leadership</a>
+            <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+            <button class="theme-toggle" id="mobileThemeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title animate-item delay-1">About Camcall</h1>
+            <p class="hero-subtitle animate-item delay-2">Discover how we're bridging retail excellence and technological innovation to create a smarter, more connected future</p>
+        </div>
+    </section>
+    
+    <!-- Who We Are Section -->
+    <section id="who-we-are" class="about-section">
+        <div class="about-container">
+            <h2 class="section-title animate-item">Who We Are</h2>
+            
+            <div class="about-card animate-item delay-1">
+                <h2>Our Company</h2>
+                <p>Camcall is a forward-thinking Indian brand that unites retail excellence and technological innovation under one umbrella. With a strong foundation in both product distribution and digital solutions, we aim to make everyday life simpler, smarter, and more connected.</p>
+                <p>We operate through two dynamic sub-units:</p>
+                <ul>
+                    <li><strong>Camcall Retail Private Limited</strong> – Our retail division that focuses on consumer products, sold through our in-house Julebi app & website as well as leading e-commerce platforms like Amazon.</li>
+                    <li><strong>Camcall Technologies</strong> – Our technology division specializing in app development and managing digital platforms such as the OldSyllabus app and website, an on-demand service platform.</li>
+                </ul>
+                <p>In the past, Camcall Technologies also explored LED bulb and CCTV camera manufacturing as part of its innovation journey, experiences that helped shape our current approach to technology solutions.</p>
+            </div>
+            
+            <div class="about-card animate-item delay-2">
+                <h2>Our Team</h2>
+                <p>Behind Camcall is a passionate team of entrepreneurs, developers, and innovators dedicated to solving real-world problems with creativity and determination. Our team combines:</p>
+                <ul>
+                    <li><strong>Retail Experts:</strong> Driving product sourcing, branding, and consumer sales through digital platforms.</li>
+                    <li><strong>Tech Innovators:</strong> Building mobile & web applications and managing service-based platforms.</li>
+                </ul>
+                <p>Together, we combine business expertise with technological vision to deliver impactful solutions that serve both today's needs and tomorrow's possibilities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section id="vision-mission" class="about-section">
+        <div class="about-container">
+            <h2 class="section-title animate-item">Our Vision & Mission</h2>
+            
+            <div class="values-section animate-item delay-1">
+                <div class="values-grid">
+                    <div class="value-card animate-item delay-1">
+                        <div class="value-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="value-title">Our Vision</h3>
+                        <p class="value-description">To become a trusted brand in both retail and technology, empowering customers with quality products and innovative digital services that improve everyday living.</p>
+                    </div>
+                    
+                    <div class="value-card animate-item delay-2">
+                        <div class="value-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="value-title">Our Mission</h3>
+                        <p class="value-description">To expand our retail presence through platforms like Julebi and leading e-commerce channels while investing in technology innovation that solves modern challenges with sustainable and affordable solutions.</p>
+                    </div>
+                    
+                    <div class="value-card animate-item delay-3">
+                        <div class="value-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="value-title">Our Values</h3>
+                        <p class="value-description">Innovation, Integrity, Customer Focus, Adaptability, and Sustainability guide every decision we make and every solution we create for our customers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="leadership" class="team-section">
+        <div class="about-container">
+            <h2 class="section-title animate-item">Our Leadership</h2>
+            
+            <div class="team-grid">
+                <div class="team-card animate-item delay-1">
+                    <div class="team-image">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 class="team-name">Mathew Mejo</h3>
+                    <p class="team-role">Director & Co-Founder</p>
+                    <p class="team-bio">With over 15 years of experience in business development and retail operations, Mathew provides strategic direction for Camcall's retail division and oversees our expansion into new markets.</p>
+                </div>
+                
+                
+                
+                <div class="team-card animate-item delay-2">
+                    <div class="team-image">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="team-name">Our Team</h3>
+                    <p class="team-role">Innovators & Experts</p>
+                    <p class="team-bio">Our dedicated team of retail specialists, developers, designers, and support staff work collaboratively to bring the Camcall vision to life through innovative products and exceptional customer experiences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="our-story" class="about-section">
+        <div class="about-container">
+            <h2 class="section-title animate-item">Our Story</h2>
+            
+            <div class="about-card animate-item delay-1">
+                <h2>From Vision to Reality</h2>
+                <p>Camcall began with a simple yet powerful idea: bridging the gap between retail and technology under one cohesive brand. We recognized that the future of commerce would depend on seamlessly integrating physical products with digital experiences.</p>
+                <p>In 2023, we formally established Camcall Retail Private Limited, entering the retail space with carefully selected consumer products that meet the needs of modern Indian households. Our approach was different from the start - we focused on quality, affordability, and accessibility through digital channels.</p>
+            </div>
+            
+            <div class="timeline animate-item delay-2">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2016</div>
+                        <div class="timeline-text">Formally established Camcall Retail Private Limited and launched our retail operations with carefully selected consumer products.</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <div class="timeline-text">Expanded into technology with Camcall Technologies, focusing on app development and digital platform creation.</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2022</div>
+                        <div class="timeline-text">Launched Julebi, our proprietary e-commerce platform for product sales, and began distributing through Amazon to reach wider audiences.</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-text">Introduced OldSyllabus, an innovative on-demand service platform connecting students and professionals with educational resources.</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-text">Expanded our product catalog to include smart home devices and tech accessories, aligning with our vision of connected living.</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-text">Celebrated rapid growth with thousands of customers served and plans for international expansion of our technology platforms.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-card animate-item delay-3">
+                <h2>Looking to the Future</h2>
+                <p>At Camcall, the journey has only just begun. We're continuously expanding our retail product lines, ensuring Julebi becomes a household name for online shopping across India. Our technology division is strengthening its offerings with a focus on scalable apps and digital platforms that serve evolving market needs.</p>
+                <p>We aim to make OldSyllabus a leader in the on-demand service industry, reaching students and professionals nationwide with innovative educational solutions. Our long-term vision is to position Camcall as a multi-industry brand, trusted for quality, innovation, and affordability across both retail and technology sectors.</p>
+                <p>The future of Camcall is about growth, technology, and impact—building a company that serves both today's needs and tomorrow's possibilities while maintaining our commitment to making everyday life simpler, smarter, and more connected for all Indians.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section - Updated -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-left">
+                <div class="contact-info">
+                    <!-- Contact Information -->
+                    <div class="contact-info-item animate-item delay-1">
+                        <i class="fas fa-phone"></i>
+                        <div class="contact-info-text">
+                            <h4>Telephone</h4>
+                            <p>+91-9876543210</p>
+                            <a href="tel:+919876543210" class="contact-button animate-item delay-2">
+                                <i class="fas fa-phone-alt"></i> Call Now
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item animate-item delay-2">
+                        <i class="fas fa-envelope"></i>
+                        <div class="contact-info-text">
+                            <h4>Email</h4>
+                            <p>info@camcall.com</p>
+                            <a href="mailto:info@camcall.com" class="contact-button animate-item delay-2"><i class="fas fa-envelope"></i> Email Us</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item animate-item delay-3">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="contact-info-text">
+                            <h4>Address</h4>
+                            <p>Camcall Retail Pvt Ltd 
+                            KGP XII-483V Bushra Building
+                            Pallikunnu Road, Kambalakkad
+                            Kerala PIN:673122</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-center">
+                 <!-- Legal Information -->
+                <div class="legal-info-box">
+                    <h3 class="animate-item delay-1"><i class="fas fa-balance-scale"></i> Legal</h3>
+                    <div class="legal-details">
+                        <div class="legal-detail animate-item delay-2">
+                            <span class="label">CIN:</span>
+                            <span class="value">U47912KL2023PTC085083</span>
+                        </div>
+                        <div class="legal-detail animate-item delay-2">
+                            <span class="label">GSTIN:</span>
+                            <span class="value">32AALCC5086A1ZY</span>
+                        </div>
+                        <div class="legal-detail animate-item delay-2">
+                            <span class="label">K-Swift:</span>
+                            <span class="value">32AALCC5086A1ZY</span>
+                        </div>
+                        <div class="legal-detail animate-item delay-2">
+                            <span class="label">UDYAM:</span>
+                            <span class="value">32AALCC5086A1ZY</span>
+                        </div>
+                        <div class="legal-detail animate-item delay-2">
+                            <span class="label">MSME:</span>
+                            <span class="value">32AALCC5086A1ZY</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-right">
+                <!-- Follow Us with App Downloads -->
+                <div class="social-section">
+                    <h3 class="animate-item delay-1">Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#" class="animate-item delay-1" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="animate-item delay-2" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="animate-item delay-3" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="animate-item delay-4" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    
+                     <div class="app-downloads">
+                        <h3 class="animate-item delay-2">Download Our Apps</h3>
+                        <div class="app-download-buttons">
+                            <a href="https://play.google.com/store/apps/details?id=com.shops.julebi&pcampaignid=web_share" class="playstore-button animate-item delay-3" target="_blank">
+                                  <img src="julebi.png" alt="Julebi">
+                    
+                                <div class="app-info">
+                                    <div class="app-name">Julebi</div>
+                                    <div class="store-name">Google Play Store</div>
+                                </div>
+                            </a>
+                            
+                            <a href="https://play.google.com/store/apps/details?id=com.oldsyllabus.vr" class="playstore-button animate-item delay-4" target="_blank">
+                                <img src="Oldsyllabus.png" alt="Julebi">
+             
+                                <div class="app-info">
+                                    <div class="app-name">Oldsyllabus</div>
+                                    <div class="store-name">Google Play Store</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="copyright">
+            <div class="copyright-left">
+                © 2023–2025 Camcall Retail Private Ltd. All rights reserved.
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Back to top button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation observer
+            const animateOnScroll = () => {
+                const elements = document.querySelectorAll('.animate-item');
+                const windowHeight = window.innerHeight;
+                const triggerOffset = windowHeight * 0.15;
+                
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    
+                    if (elementPosition < windowHeight - triggerOffset) {
+                        element.classList.add('visible');
+                    }
+                });
+                
+                // Back to top button
+                const backToTop = document.getElementById('backToTop');
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            };
+            
+            // Initial check
+            animateOnScroll();
+            
+            // Auto-hide navbar variables
+            let lastScrollY = window.scrollY;
+            let scrollTimeout;
+            const navbar = document.getElementById('navbar');
+            let isNavbarHidden = false;
+            
+            // Auto-hide navbar function
+            function autoHideNavbar() {
+                // Hide navbar after 5 seconds of inactivity
+                scrollTimeout = setTimeout(() => {
+                    if (!isNavbarHidden) {
+                        navbar.classList.add('hidden');
+                        isNavbarHidden = true;
+                    }
+                }, 5000); // 5 seconds
+            }
+            
+            // Show navbar function
+            function showNavbar() {
+                if (isNavbarHidden) {
+                    navbar.classList.remove('hidden');
+                    isNavbarHidden = false;
+                }
+                // Restart the auto-hide timer
+                clearTimeout(scrollTimeout);
+                autoHideNavbar();
+            }
+            
+            // Start the auto-hide timer
+            autoHideNavbar();
+            
+            // Scroll listener
+            window.addEventListener('scroll', () => {
+                // Animation on scroll
+                animateOnScroll();
+                
+                // Show navbar on scroll
+                showNavbar();
+                
+                // Navbar hide/show on scroll direction
+                const currentScrollY = window.scrollY;
+                
+                if (currentScrollY > 100) {
+                    if (currentScrollY > lastScrollY) {
+                        // Scrolling down
+                        navbar.classList.add('hidden');
+                    } else {
+                        // Scrolling up
+                        navbar.classList.remove('hidden');
+                    }
+                } else {
+                    navbar.classList.remove('hidden');
+                }
+                
+                lastScrollY = currentScrollY;
+            });
+            
+            // Mouse movement listener
+            document.addEventListener('mousemove', () => {
+                // Show navbar on mouse movement
+                showNavbar();
+            });
+            
+            // Click listener
+            document.addEventListener('click', () => {
+                // Show navbar on click
+                showNavbar();
+            });
+            
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+                // Show navbar when opening mobile menu
+                showNavbar();
+            });
+            
+            // Close menu when clicking links
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menuToggle.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                    // Show navbar when closing mobile menu
+                    showNavbar();
+                });
+            });
+            
+            // Theme toggle
+            const themeToggle = document.getElementById('themeToggle');
+            const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            const mobileThemeIcon = mobileThemeToggle.querySelector('i');
+            
+            const toggleTheme = () => {
+                document.body.classList.toggle('dark-theme');
+                
+                if (document.body.classList.contains('dark-theme')) {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    mobileThemeIcon.classList.remove('fa-moon');
+                    mobileThemeIcon.classList.add('fa-sun');
+                } else {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    mobileThemeIcon.classList.remove('fa-sun');
+                    mobileThemeIcon.classList.add('fa-moon');
+                }
+            };
+            
+            themeToggle.addEventListener('click', toggleTheme);
+            mobileThemeToggle.addEventListener('click', toggleTheme);
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                        const targetPosition = target.getBoundingClientRect().top + window.scrollY - navbarHeight;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (mobileMenu.classList.contains('active')) {
+                            menuToggle.classList.remove('active');
+                            mobileMenu.classList.remove('active');
+                            document.body.style.overflow = '';
+                        }
+                    }
+                });
+            });
+            
+            // Back to top functionality
+            document.getElementById('backToTop').addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
